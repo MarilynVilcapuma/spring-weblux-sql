@@ -1,0 +1,26 @@
+server:
+  port: 8084
+
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://ep-noisy-rain-anq1bkk7-pooler.c-6.us-east-1.aws.neon.tech/marilyn_trujillo?sslmode=require
+    username: neondb_owner
+    password: npg_tWwEiO36fqGM
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+logging:
+  level:
+    org.springframework.r2dbc: DEBUG
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
